@@ -50,6 +50,10 @@ class FanRequest(BaseModel):
     mode: FanMode
 
 
+class SetpointRequest(BaseModel):
+    temp: float
+
+
 @app.get("/")
 async def index():
     return FileResponse(str(static_dir / "index.html"))
@@ -64,6 +68,12 @@ async def get_status():
 async def set_fan(req: FanRequest):
     await grill.set_fan(req.mode)
     return {"ok": True, "fan_mode": req.mode.value}
+
+
+@app.post("/api/setpoint")
+async def set_setpoint(req: SetpointRequest):
+    result = await grill.try_set_setpoint(req.temp)
+    return result
 
 
 @app.websocket("/ws")

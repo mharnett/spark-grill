@@ -19,8 +19,20 @@ CHAR_STOKE_FAN = "d9960100-fcb8-4457-850f-3114bd9d89e9"
 CHAR_COOL_FAN = "d9960101-fcb8-4457-850f-3114bd9d89e9"
 CHAR_SETPOINT = "d9960005-fcb8-4457-850f-3114bd9d89e9"
 CHAR_IGNITION = "d9960006-fcb8-4457-850f-3114bd9d89e9"
+CHAR_SERIAL_TX = "d9961001-fcb8-4457-850f-3114bd9d89e9"
+CHAR_SERIAL_RX = "d9961000-fcb8-4457-850f-3114bd9d89e9"
 
 PROBE_DISCONNECTED_THRESHOLD = -10.0  # Values around -20°F = probe not connected
+
+
+def _build_serial_cmd(body: bytes) -> bytes:
+    """Build a Spark serial command: DA [body] [checksum] DB.
+
+    Checksum = ~(sum of body bytes) & 0xFF (one's complement).
+    Discovered by sniffing ignition state changes from the grill's TX port.
+    """
+    chk = (~sum(body)) & 0xFF
+    return bytes([0xDA]) + body + bytes([chk, 0xDB])
 
 
 class FanMode(str, Enum):
@@ -214,6 +226,76 @@ class SparkGrill:
 
         self.state.fan_mode = mode
         logger.info(f"Fan mode set to {mode.value}")
+
+    async def send_serial(self, body: bytes) -> list[bytes]:
+        """Send a raw serial command via the RX port and collect TX responses."""
+        if not self._client or not self._client.is_connected:
+            raise ConnectionError("Not connected to grill")
+
+        responses: list[bytes] = []
+
+        def on_tx(sender, data: bytearray):
+            responses.append(bytes(data))
+            logger.info(f"Serial TX response: {data.hex()}")
+
+        await self._client.start_notify(CHAR_SERIAL_TX, on_tx)
+        cmd = _build_serial_cmd(body)
+        logger.info(f"Sending serial command: {cmd.hex()}")
+        await self._client.write_gatt_char(CHAR_SERIAL_RX, cmd, response=False)
+        await asyncio.sleep(2)
+        await self._client.stop_notify(CHAR_SERIAL_TX)
+        return responses
+
+    async def try_set_setpoint(self, temp_f: float) -> dict:
+        """Try multiple serial command formats to set the setpoint temperature."""
+        if not self._client or not self._client.is_connected:
+            raise ConnectionError("Not connected to grill")
+
+        sp_before = self.state.setpoint
+        results = []
+
+        # Known: cmd 0x11 = ignition. Try various cmd bytes for setpoint.
+        # Setpoint GATT suffix is 0x05, so try cmd bytes related to that.
+        temp_bytes_float = struct.pack("<f", temp_f)
+        temp_bytes_int16 = struct.pack("<H", int(temp_f))
+
+        attempts = [
+            # (description, body_bytes)
+            ("cmd=0x05 val=float32", bytes([0x00, 0x05]) + temp_bytes_float),
+            ("cmd=0x05 val=int16", bytes([0x00, 0x05]) + temp_bytes_int16),
+            ("cmd=0x05 subcmd=0x00 val=float32", bytes([0x00, 0x05, 0x00]) + temp_bytes_float),
+            ("cmd=0x05 subcmd=0x01 val=float32", bytes([0x00, 0x05, 0x01]) + temp_bytes_float),
+            ("cmd=0x10 val=float32", bytes([0x00, 0x10]) + temp_bytes_float),
+            ("cmd=0x10 val=int16", bytes([0x00, 0x10]) + temp_bytes_int16),
+            ("cmd=0x12 val=float32", bytes([0x00, 0x12]) + temp_bytes_float),
+            ("cmd=0x15 val=float32", bytes([0x00, 0x15]) + temp_bytes_float),
+            ("cmd=0x20 val=float32", bytes([0x00, 0x20]) + temp_bytes_float),
+            ("cmd=0x21 val=float32", bytes([0x00, 0x21]) + temp_bytes_float),
+            ("cmd=0x30 val=float32", bytes([0x00, 0x30]) + temp_bytes_float),
+            ("cmd=0x50 val=float32", bytes([0x00, 0x50]) + temp_bytes_float),
+            # Try with length byte like ignition format
+            ("cmd=0x05 len=4 val=float32", bytes([0x00, 0x05, 0x04]) + temp_bytes_float),
+            ("cmd=0x05 len=2 val=int16", bytes([0x00, 0x05, 0x02]) + temp_bytes_int16),
+        ]
+
+        for desc, body in attempts:
+            try:
+                responses = await self.send_serial(body)
+                await asyncio.sleep(0.5)
+                # Re-read setpoint
+                data = await self._client.read_gatt_char(CHAR_SETPOINT)
+                sp_now = _decode_float(data)
+                changed = abs(sp_now - sp_before) > 1
+                result = {"attempt": desc, "setpoint": sp_now, "changed": changed, "responses": [r.hex() for r in responses]}
+                results.append(result)
+                logger.info(f"  {desc}: sp={sp_now:.1f} {'CHANGED!' if changed else ''}")
+                if changed:
+                    self.state.setpoint = sp_now
+                    return {"success": True, "setpoint": sp_now, "method": desc, "all_attempts": results}
+            except Exception as e:
+                results.append({"attempt": desc, "error": str(e)})
+
+        return {"success": False, "setpoint": sp_before, "all_attempts": results}
 
     async def start(self):
         """Connect and keep running."""

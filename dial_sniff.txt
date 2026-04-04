@@ -1,0 +1,383 @@
+[   0.3s]     Kettle: 457.9
+[   0.3s]     Probe0: -18.7
+[   0.3s]     Probe1: 95.2
+[   1.3s]     Kettle: 458.0
+[   1.3s]     Probe0: -18.8
+[   1.3s]     Probe1: 95.3
+[   1.3s]   StokeFan: 0.0
+[   1.3s]    CoolFan: 2213.0
+[   2.3s]     Kettle: 458.1
+[   2.3s]     Probe0: -18.8
+[   2.3s]     Probe1: 95.3
+[   2.3s]   StokeFan: 1300.8
+[   2.3s]    CoolFan: 2198.3
+[   3.3s]     Kettle: 458.3
+[   3.3s]     Probe0: -18.8
+[   3.3s]     Probe1: 95.4
+[   3.3s]   StokeFan: 1395.5
+[   3.3s]    CoolFan: 2223.9
+[   4.3s]     Kettle: 458.1
+[   4.3s]     Probe0: -18.9
+[   4.3s]     Probe1: 95.5
+[   4.3s]   StokeFan: 1392.6
+[   4.3s]    CoolFan: 2273.9
+[   5.3s]     Kettle: 458.3
+[   5.3s]     Probe0: -19.1
+[   5.3s]     Probe1: 95.5
+[   5.3s]   StokeFan: 1378.5
+[   5.3s]    CoolFan: 2274.5
+[   6.3s]     Kettle: 458.3
+[   6.3s]     Probe0: -19.0
+[   6.3s]     Probe1: 95.6
+[   6.3s]   StokeFan: 899.7
+[   6.3s]    CoolFan: 2298.5
+[   7.3s]     Kettle: 458.4
+[   7.3s]     Probe0: -19.0
+[   7.3s]     Probe1: 95.6
+[   7.3s]   StokeFan: 618.1
+[   7.3s]    CoolFan: 2320.7
+[   8.5s]     Kettle: 458.6
+[   8.5s]     Probe0: -19.1
+[   8.5s]     Probe1: 95.6
+[   8.5s]   StokeFan: 801.5
+[   8.5s]    CoolFan: 2345.8
+[   9.5s]     Kettle: 459.0
+[   9.5s]     Probe0: -19.1
+[   9.5s]     Probe1: 95.7
+[   9.5s]   StokeFan: 354.8
+[   9.5s]    CoolFan: 2377.7
+[  10.5s]     Kettle: 459.1
+[  10.5s]     Probe0: -19.0
+[  10.5s]     Probe1: 95.7
+[  10.5s]   StokeFan: 354.9
+[  10.5s]    CoolFan: 2463.7
+[  11.5s]     Kettle: 459.0
+[  11.5s]     Probe0: -19.0
+[  11.5s]     Probe1: 95.8
+[  11.5s]   StokeFan: 0.0
+[  11.5s]    CoolFan: 2457.4
+[  11.7s]   Setpoint: 425.0F  raw=0080d443
+[  11.9s]   Setpoint: 450.0F  raw=0000e143
+[  11.9s]   Setpoint: 425.0F  raw=0080d443
+[  11.9s]   Setpoint: 450.0F  raw=0000e143
+[  11.9s]   Setpoint: 425.0F  raw=0080d443
+[  11.9s]   Setpoint: 450.0F  raw=0000e143
+[  12.1s]   Setpoint: 425.0F  raw=0080d443
+[  12.1s]   Setpoint: 450.0F  raw=0000e143
+[  12.1s]   Setpoint: 425.0F  raw=0080d443
+[  12.1s]   Setpoint: 450.0F  raw=0000e143
+[  12.1s]   Setpoint: 425.0F  raw=0080d443
+[  12.1s]   Setpoint: 450.0F  raw=0000e143
+[  12.1s]   Setpoint: 425.0F  raw=0080d443
+[  12.1s]   Setpoint: 450.0F  raw=0000e143
+[  12.5s]     Kettle: 459.0
+[  12.5s]     Probe0: -19.0
+[  12.5s]     Probe1: 95.8
+[  12.5s]   StokeFan: 0.0
+[  12.5s]    CoolFan: 2464.9
+[  12.5s]   Setpoint: 425.0F  raw=0080d443
+[  12.5s]   Setpoint: 450.0F  raw=0000e143
+[  12.7s]   Setpoint: 425.0F  raw=0080d443
+[  12.7s]   Setpoint: 450.0F  raw=0000e143
+[  12.7s]   Setpoint: 425.0F  raw=0080d443
+[  12.7s]   Setpoint: 450.0F  raw=0000e143
+[  12.7s]   Setpoint: 425.0F  raw=0080d443
+[  12.9s]   Setpoint: 450.0F  raw=0000e143
+[  12.9s]   Setpoint: 425.0F  raw=0080d443
+[  12.9s]   Setpoint: 450.0F  raw=0000e143
+[  12.9s]   Setpoint: 425.0F  raw=0080d443
+[  12.9s]   Setpoint: 450.0F  raw=0000e143
+[  13.1s]   Setpoint: 425.0F  raw=0080d443
+[  13.1s]   Setpoint: 450.0F  raw=0000e143
+[  13.1s]   Setpoint: 425.0F  raw=0080d443
+[  13.1s]   Setpoint: 450.0F  raw=0000e143
+[  13.1s]   Setpoint: 425.0F  raw=0080d443
+[  13.1s]   Setpoint: 450.0F  raw=0000e143
+[  13.1s]   Setpoint: 425.0F  raw=0080d443
+[  13.3s]   Setpoint: 450.0F  raw=0000e143
+[  13.3s]   Setpoint: 425.0F  raw=0080d443
+[  13.3s]   Setpoint: 450.0F  raw=0000e143
+[  13.3s]   Setpoint: 425.0F  raw=0080d443
+[  13.3s]   Setpoint: 450.0F  raw=0000e143
+[  13.3s]   Setpoint: 425.0F  raw=0080d443
+[  13.3s]   Setpoint: 450.0F  raw=0000e143
+[  13.5s]   Setpoint: 425.0F  raw=0080d443
+[  13.5s]     Kettle: 459.0
+[  13.5s]     Probe0: -18.9
+[  13.5s]     Probe1: 95.9
+[  13.5s]   StokeFan: 0.0
+[  13.5s]    CoolFan: 2435.1
+[  13.5s]   Setpoint: 450.0F  raw=0000e143
+[  13.5s]   Setpoint: 425.0F  raw=0080d443
+[  13.7s]   Setpoint: 425.0F  raw=0080d443
+[  14.1s]   Setpoint: 450.0F  raw=0000e143
+[  14.3s]   Setpoint: 425.0F  raw=0080d443
+[  14.3s]   Setpoint: 450.0F  raw=0000e143
+[  14.3s]   Setpoint: 425.0F  raw=0080d443
+[  14.3s]   Setpoint: 450.0F  raw=0000e143
+[  14.3s]   Setpoint: 425.0F  raw=0080d443
+[  14.3s]   Setpoint: 450.0F  raw=0000e143
+[  14.7s]   Setpoint: 425.0F  raw=0080d443
+[  14.7s]     Kettle: 458.7
+[  14.7s]     Probe0: -18.9
+[  14.7s]     Probe1: 95.9
+[  14.7s]   StokeFan: 0.0
+[  14.7s]    CoolFan: 3332.6
+[  14.7s]   Setpoint: 450.0F  raw=0000e143
+[  14.7s]   Setpoint: 425.0F  raw=0080d443
+[  15.3s]   Setpoint: 425.0F  raw=0080d443
+[  15.3s]   Setpoint: 450.0F  raw=0000e143
+[  15.3s]   Setpoint: 425.0F  raw=0080d443
+[  15.3s]   Setpoint: 450.0F  raw=0000e143
+[  15.3s]   Setpoint: 425.0F  raw=0080d443
+[  15.3s]   Setpoint: 450.0F  raw=0000e143
+[  15.3s]   Setpoint: 425.0F  raw=0080d443
+[  15.3s]   Setpoint: 450.0F  raw=0000e143
+[  15.3s]   Setpoint: 425.0F  raw=0080d443
+[  15.5s]   Setpoint: 450.0F  raw=0000e143
+[  15.5s]   Setpoint: 425.0F  raw=0080d443
+[  15.5s]     Kettle: 458.3
+[  15.5s]     Probe0: -18.9
+[  15.5s]     Probe1: 96.0
+[  15.5s]   StokeFan: 0.0
+[  15.5s]    CoolFan: 4958.7
+[  15.5s]   Setpoint: 450.0F  raw=0000e143
+[  15.7s]   Setpoint: 425.0F  raw=0080d443
+[  16.5s]     Kettle: 458.5
+[  16.5s]     Probe0: -18.8
+[  16.5s]     Probe1: 96.0
+[  16.5s]   StokeFan: 0.0
+[  16.5s]    CoolFan: 4049.7
+[  17.5s]     Kettle: 458.6
+[  17.5s]     Probe0: -18.9
+[  17.5s]     Probe1: 96.1
+[  17.5s]   StokeFan: 0.0
+[  17.5s]    CoolFan: 6065.5
+[  17.5s]   Ignition: 0
+[  17.7s]   SerialTX: da00110000eedb len=7 ascii=bytearray(b'\xda\x00\x11\x00\x00\xee\xdb')
+[  17.7s]   SerialTX: da00200003dcdfdb len=8 ascii=bytearray(b'\xda\x00 \x00\x03\xdc\xdf\xdb')
+[  18.4s]   Ignition: 2
+[  18.5s]   SerialTX: da00110001eddb len=7 ascii=bytearray(b'\xda\x00\x11\x00\x01\xed\xdb')
+[  18.5s]     Kettle: 458.5
+[  18.5s]     Probe0: -18.9
+[  18.5s]     Probe1: 96.1
+[  18.5s]   StokeFan: 1061.0
+[  18.6s]    CoolFan: 7225.4
+[  18.6s]   SerialTX: da00110002ecdb len=7 ascii=bytearray(b'\xda\x00\x11\x00\x02\xec\xdb')
+[  19.4s]     Kettle: 458.6
+[  19.4s]     Probe0: -18.9
+[  19.4s]     Probe1: 96.2
+[  19.4s]   StokeFan: 1407.0
+[  19.4s]    CoolFan: 5522.8
+[  19.8s]   SerialTX: da00110003ebdb len=7 ascii=bytearray(b'\xda\x00\x11\x00\x03\xeb\xdb')
+[  20.4s]     Kettle: 459.1
+[  20.4s]     Probe0: -18.9
+[  20.4s]     Probe1: 96.2
+[  20.4s]   StokeFan: 1483.6
+[  20.4s]    CoolFan: 4063.4
+[  21.4s]     Kettle: 458.6
+[  21.4s]     Probe0: -19.0
+[  21.4s]     Probe1: 96.0
+[  21.4s]   StokeFan: 1507.8
+[  21.4s]    CoolFan: 3132.5
+[  22.4s]     Kettle: 458.1
+[  22.4s]     Probe0: -19.0
+[  22.4s]     Probe1: 95.9
+[  22.4s]   StokeFan: 1513.5
+[  22.4s]    CoolFan: 2524.4
+[  23.4s]     Kettle: 457.6
+[  23.4s]     Probe0: -18.9
+[  23.4s]     Probe1: 95.7
+[  23.4s]   StokeFan: 1523.2
+[  23.4s]    CoolFan: 2068.5
+[  24.4s]     Kettle: 457.3
+[  24.4s]     Probe0: -18.9
+[  24.4s]     Probe1: 95.6
+[  24.4s]   StokeFan: 1592.5
+[  24.4s]    CoolFan: 1692.0
+[  24.6s]   Ignition: 1
+[  24.6s]   Setpoint: 500.0F  raw=0000fa43
+[  25.4s]     Kettle: 456.9
+[  25.4s]     Probe0: -18.9
+[  25.4s]     Probe1: 95.5
+[  25.4s]   StokeFan: 1595.7
+[  25.4s]    CoolFan: 1410.8
+[  26.4s]     Kettle: 457.2
+[  26.4s]     Probe0: -18.9
+[  26.4s]     Probe1: 95.6
+[  26.4s]   StokeFan: 1595.9
+[  26.4s]    CoolFan: 1226.6
+[  27.4s]     Kettle: 457.8
+[  27.4s]     Probe0: -18.9
+[  27.4s]     Probe1: 95.7
+[  27.4s]   StokeFan: 1525.7
+[  27.4s]    CoolFan: 1113.2
+[  28.4s]     Kettle: 458.2
+[  28.4s]     Probe0: -18.9
+[  28.4s]     Probe1: 95.8
+[  28.4s]   StokeFan: 1600.4
+[  28.4s]    CoolFan: 1045.2
+[  29.4s]     Kettle: 458.7
+[  29.4s]     Probe0: -18.9
+[  29.4s]     Probe1: 95.9
+[  29.4s]   StokeFan: 1593.8
+[  29.4s]    CoolFan: 989.0
+[  30.4s]     Kettle: 459.4
+[  30.4s]     Probe0: -18.9
+[  30.4s]     Probe1: 96.0
+[  30.6s]   StokeFan: 1571.5
+[  30.6s]    CoolFan: 971.1
+[  30.6s]   Ignition: 0
+[  30.6s]   SerialTX: da00110000eedb len=7 ascii=bytearray(b'\xda\x00\x11\x00\x00\xee\xdb')
+[  31.4s]     Kettle: 459.8
+[  31.4s]     Probe0: -18.9
+[  31.4s]     Probe1: 96.1
+[  31.4s]   StokeFan: 1552.2
+[  31.4s]    CoolFan: 969.6
+[  32.2s]   Ignition: 1
+[  32.4s]   SerialTX: da00110001eddb len=7 ascii=bytearray(b'\xda\x00\x11\x00\x01\xed\xdb')
+[  32.4s]     Kettle: 460.3
+[  32.4s]     Probe0: -18.8
+[  32.4s]     Probe1: 96.4
+[  32.4s]   StokeFan: 1489.1
+[  32.4s]    CoolFan: 978.1
+[  33.4s]   Ignition: 2
+[  33.4s]   SerialTX: da00110002ecdb len=7 ascii=bytearray(b'\xda\x00\x11\x00\x02\xec\xdb')
+[  33.4s]     Kettle: 461.0
+[  33.4s]     Probe0: -18.8
+[  33.4s]     Probe1: 96.6
+[  33.4s]   StokeFan: 1573.6
+[  33.4s]    CoolFan: 976.8
+[  34.3s]     Kettle: 461.9
+[  34.4s]     Probe0: -18.8
+[  34.4s]     Probe1: 96.8
+[  34.4s]   StokeFan: 1589.6
+[  34.4s]    CoolFan: 983.8
+[  34.7s]   SerialTX: da00110003ebdb len=7 ascii=bytearray(b'\xda\x00\x11\x00\x03\xeb\xdb')
+[  35.3s]     Kettle: 462.6
+[  35.3s]     Probe0: -18.8
+[  35.3s]     Probe1: 96.9
+[  35.3s]   StokeFan: 1579.5
+[  35.3s]    CoolFan: 975.4
+[  36.3s]     Kettle: 463.2
+[  36.3s]     Probe0: -18.9
+[  36.3s]     Probe1: 96.9
+[  36.3s]   StokeFan: 1577.1
+[  36.3s]    CoolFan: 963.1
+[  37.3s]   Ignition: 1
+[  37.3s]     Kettle: 463.5
+[  37.3s]     Probe0: -18.9
+[  37.3s]     Probe1: 96.7
+[  37.3s]   StokeFan: 1566.0
+[  37.3s]    CoolFan: 972.4
+[  38.3s]     Kettle: 464.1
+[  38.3s]     Probe0: -18.9
+[  38.3s]     Probe1: 96.6
+[  38.3s]   StokeFan: 1489.1
+[  38.3s]    CoolFan: 974.4
+[  39.3s]     Kettle: 463.8
+[  39.3s]     Probe0: -18.9
+[  39.3s]     Probe1: 96.5
+[  39.3s]   StokeFan: 1477.7
+[  39.3s]    CoolFan: 946.8
+[  40.5s]     Kettle: 464.4
+[  40.5s]     Probe0: -18.9
+[  40.5s]     Probe1: 96.5
+[  40.5s]   StokeFan: 1478.1
+[  40.5s]    CoolFan: 937.5
+[  41.5s]     Kettle: 464.8
+[  41.5s]     Probe0: -18.9
+[  41.5s]     Probe1: 96.6
+[  41.5s]   StokeFan: 1540.7
+[  41.5s]    CoolFan: 943.6
+[  42.5s]     Kettle: 465.0
+[  42.5s]     Probe0: -18.8
+[  42.5s]     Probe1: 96.7
+[  42.5s]   StokeFan: 1468.4
+[  42.5s]    CoolFan: 948.9
+[  43.5s]     Kettle: 465.3
+[  43.5s]     Probe0: -18.8
+[  43.5s]     Probe1: 96.7
+[  43.5s]   StokeFan: 1539.4
+[  43.5s]    CoolFan: 953.7
+[  44.5s]     Kettle: 465.6
+[  44.5s]     Probe0: -18.8
+[  44.5s]     Probe1: 96.8
+[  44.5s]   StokeFan: 1540.6
+[  44.5s]    CoolFan: 957.1
+[  45.5s]     Kettle: 465.6
+[  45.5s]     Probe0: -18.8
+[  45.5s]     Probe1: 96.8
+[  45.5s]   StokeFan: 1468.6
+[  45.5s]    CoolFan: 960.0
+[  46.5s]     Kettle: 466.0
+[  46.5s]     Probe0: -18.8
+[  46.5s]     Probe1: 96.9
+[  46.5s]   StokeFan: 1469.4
+[  46.5s]    CoolFan: 965.6
+[  47.5s]     Kettle: 466.7
+[  47.5s]     Probe0: -18.8
+[  47.5s]     Probe1: 97.0
+[  47.5s]   StokeFan: 1543.8
+[  47.5s]    CoolFan: 960.8
+[  48.5s]     Kettle: 466.9
+[  48.5s]     Probe0: -18.8
+[  48.5s]     Probe1: 97.0
+[  48.5s]   StokeFan: 1481.2
+[  48.5s]    CoolFan: 964.3
+[  49.5s]     Kettle: 467.5
+[  49.5s]     Probe0: -18.8
+[  49.5s]     Probe1: 97.1
+[  49.5s]   StokeFan: 1536.6
+[  49.5s]    CoolFan: 973.6
+[  50.4s]     Kettle: 467.6
+[  50.4s]     Probe0: -18.8
+[  50.4s]     Probe1: 97.1
+[  50.4s]   StokeFan: 1498.4
+[  50.4s]    CoolFan: 969.4
+[  51.4s]     Kettle: 467.6
+[  51.4s]     Probe0: -18.8
+[  51.4s]     Probe1: 97.2
+[  51.4s]   StokeFan: 1414.0
+[  51.4s]    CoolFan: 973.6
+[  52.4s]     Kettle: 467.7
+[  52.4s]     Probe0: -18.8
+[  52.4s]     Probe1: 97.3
+[  52.4s]   StokeFan: 1403.6
+[  52.4s]    CoolFan: 984.2
+[  53.4s]     Kettle: 468.2
+[  53.4s]     Probe0: -18.8
+[  53.4s]     Probe1: 97.3
+[  53.4s]   StokeFan: 1462.1
+[  53.4s]    CoolFan: 977.5
+[  54.4s]     Kettle: 468.8
+[  54.4s]     Probe0: -18.9
+[  54.4s]     Probe1: 97.3
+[  54.4s]   StokeFan: 1457.6
+[  54.4s]    CoolFan: 980.5
+[  55.4s]     Kettle: 469.6
+[  55.6s]     Probe0: -18.8
+[  55.6s]     Probe1: 97.4
+[  55.6s]   StokeFan: 1450.3
+[  55.6s]    CoolFan: 989.0
+[  56.4s]     Kettle: 470.0
+[  56.4s]     Probe0: -18.8
+[  56.4s]     Probe1: 97.5
+[  56.4s]   StokeFan: 1378.7
+[  56.4s]    CoolFan: 983.7
+[  57.4s]     Kettle: 470.5
+[  57.4s]     Probe0: -18.8
+[  57.4s]     Probe1: 97.5
+[  57.4s]   StokeFan: 1372.1
+[  57.4s]    CoolFan: 992.8
+[  58.4s]     Kettle: 470.6
+[  58.4s]     Probe0: -18.8
+[  58.4s]     Probe1: 97.5
+[  58.4s]   StokeFan: 1434.5
+[  58.4s]    CoolFan: 993.1
+[  59.4s]     Kettle: 470.8
+[  59.4s]     Probe0: -18.7
+[  59.4s]     Probe1: 97.6
+[  59.4s]   StokeFan: 1356.9
+[  59.4s]    CoolFan: 986.0
+[  60.4s]     Kettle: 470.9
