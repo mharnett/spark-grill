@@ -76,6 +76,7 @@ class SparkGrill:
         self._client: BleakClient | None = None
         self._reconnect_task: asyncio.Task | None = None
         self._running = False
+        self._serial_responses: list[bytes] | None = None  # Set to a list to capture responses
 
     async def discover(self) -> str | None:
         """Find the Spark Grill by scanning for the known service UUID."""
@@ -110,13 +111,14 @@ class SparkGrill:
         self.state.connected = True
         logger.info("Connected to Spark Grill")
 
-        # Subscribe to temperature notifications
+        # Subscribe to all notifications (serial TX must be active for commands to work)
         await self._client.start_notify(CHAR_KETTLE_TEMP, self._on_kettle_temp)
         await self._client.start_notify(CHAR_PROBE_0_TEMP, self._on_probe_0_temp)
         await self._client.start_notify(CHAR_PROBE_1_TEMP, self._on_probe_1_temp)
         await self._client.start_notify(CHAR_STOKE_FAN, self._on_stoke_fan)
         await self._client.start_notify(CHAR_COOL_FAN, self._on_cool_fan)
         await self._client.start_notify(CHAR_SETPOINT, self._on_setpoint)
+        await self._client.start_notify(CHAR_SERIAL_TX, self._on_serial_tx)
 
         # Read initial values
         await self._read_all()
@@ -209,6 +211,11 @@ class SparkGrill:
     def _on_setpoint(self, sender, data: bytearray):
         self.state.setpoint = _decode_float(data)
 
+    def _on_serial_tx(self, sender, data: bytearray):
+        logger.debug(f"Serial TX: {data.hex()}")
+        if self._serial_responses is not None:
+            self._serial_responses.append(bytes(data))
+
     async def set_fan(self, mode: FanMode):
         """Set fan mode: heat (stoke fan on), cool (cool fan on), off (both off)."""
         if not self._client or not self._client.is_connected:
@@ -228,22 +235,21 @@ class SparkGrill:
         logger.info(f"Fan mode set to {mode.value}")
 
     async def send_serial(self, body: bytes) -> list[bytes]:
-        """Send a raw serial command via the RX port and collect TX responses."""
+        """Send a raw serial command via the RX port and collect TX responses.
+
+        NOTE: Serial TX notifications must already be active (subscribed at connect time).
+        The grill only processes serial commands when all notifications are subscribed.
+        """
         if not self._client or not self._client.is_connected:
             raise ConnectionError("Not connected to grill")
 
-        responses: list[bytes] = []
-
-        def on_tx(sender, data: bytearray):
-            responses.append(bytes(data))
-            logger.info(f"Serial TX response: {data.hex()}")
-
-        await self._client.start_notify(CHAR_SERIAL_TX, on_tx)
+        self._serial_responses = []
         cmd = _build_serial_cmd(body)
         logger.info(f"Sending serial command: {cmd.hex()}")
         await self._client.write_gatt_char(CHAR_SERIAL_RX, cmd, response=False)
         await asyncio.sleep(2)
-        await self._client.stop_notify(CHAR_SERIAL_TX)
+        responses = self._serial_responses
+        self._serial_responses = None
         return responses
 
     async def try_set_setpoint(self, temp_f: float) -> dict:
