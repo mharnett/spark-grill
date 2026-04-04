@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark Grill Controller</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #1a1a2e;
+            color: #eee;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: #ff6b35;
+        }
+        .status-bar {
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            background: #2a2a4a;
+        }
+        .status-bar.connected { color: #4ade80; }
+        .status-bar.disconnected { color: #f87171; }
+
+        .temps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            width: 100%;
+            max-width: 560px;
+            margin-bottom: 24px;
+        }
+        .temp-card {
+            background: #16213e;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid #2a2a4a;
+            transition: border-color 0.3s;
+        }
+        .temp-card.hot { border-color: #ff6b35; }
+        .temp-card.warm { border-color: #fbbf24; }
+        .temp-card.cold { border-color: #60a5fa; }
+        .temp-card.disconnected { border-color: #4a4a6a; opacity: 0.5; }
+        .temp-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            margin-bottom: 8px;
+        }
+        .temp-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+        .temp-unit { font-size: 1rem; color: #94a3b8; }
+        .temp-disconnected {
+            font-size: 1.2rem;
+            color: #64748b;
+        }
+
+        .setpoint-bar {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 24px;
+        }
+        .setpoint-bar span { color: #fbbf24; font-weight: 600; }
+
+        .fan-section {
+            width: 100%;
+            max-width: 560px;
+        }
+        .fan-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .fan-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+        .fan-btn {
+            padding: 16px;
+            border: 2px solid #2a2a4a;
+            border-radius: 12px;
+            background: #16213e;
+            color: #eee;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .fan-btn:hover { background: #1e2d50; }
+        .fan-btn:active { transform: scale(0.97); }
+        .fan-btn.active-heat {
+            background: #7f1d1d;
+            border-color: #ff6b35;
+            color: #ff6b35;
+        }
+        .fan-btn.active-cool {
+            background: #1e3a5f;
+            border-color: #60a5fa;
+            color: #60a5fa;
+        }
+        .fan-btn.active-off {
+            background: #1a2a1a;
+            border-color: #4ade80;
+            color: #4ade80;
+        }
+        .fan-btn .icon { font-size: 1.5rem; display: block; margin-bottom: 4px; }
+
+        .fan-speeds {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 12px;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding-top: 24px;
+            font-size: 0.75rem;
+            color: #4a4a6a;
+        }
+    </style>
+</head>
+<body>
+    <h1>Spark Grill</h1>
+    <div class="status-bar disconnected" id="status">Connecting...</div>
+
+    <div class="temps">
+        <div class="temp-card" id="kettle-card">
+            <div class="temp-label">Grill</div>
+            <div class="temp-value" id="kettle-temp">--</div>
+        </div>
+        <div class="temp-card" id="probe0-card">
+            <div class="temp-label">Probe 1</div>
+            <div class="temp-value" id="probe0-temp">--</div>
+        </div>
+        <div class="temp-card" id="probe1-card">
+            <div class="temp-label">Probe 2</div>
+            <div class="temp-value" id="probe1-temp">--</div>
+        </div>
+    </div>
+
+    <div class="setpoint-bar">
+        Target: <span id="setpoint">--</span>
+    </div>
+
+    <div class="fan-section">
+        <div class="fan-label">Fan Control</div>
+        <div class="fan-buttons">
+            <button class="fan-btn" id="btn-heat" onclick="setFan('heat')">
+                <span class="icon">&#x1F525;</span>
+                Heat
+            </button>
+            <button class="fan-btn" id="btn-cool" onclick="setFan('cool')">
+                <span class="icon">&#x2744;&#xFE0F;</span>
+                Cool
+            </button>
+            <button class="fan-btn" id="btn-off" onclick="setFan('off')">
+                <span class="icon">&#x23F9;&#xFE0F;</span>
+                Off
+            </button>
+        </div>
+        <div class="fan-speeds">
+            <span>Stoke: <span id="stoke-speed">--</span></span>
+            <span>Cool: <span id="cool-speed">--</span></span>
+        </div>
+    </div>
+
+    <div class="footer">Spark Grill Controller &mdash; BLE via bleak</div>
+
+    <script>
+        let ws;
+        let reconnectTimer;
+
+        function connectWebSocket() {
+            const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            ws = new WebSocket(`${proto}//${location.host}/ws`);
+
+            ws.onopen = () => {
+                document.getElementById('status').textContent = 'Connected';
+                document.getElementById('status').className = 'status-bar connected';
+                clearTimeout(reconnectTimer);
+            };
+
+            ws.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                updateUI(data);
+            };
+
+            ws.onclose = () => {
+                document.getElementById('status').textContent = 'Disconnected — reconnecting...';
+                document.getElementById('status').className = 'status-bar disconnected';
+                reconnectTimer = setTimeout(connectWebSocket, 2000);
+            };
+
+            ws.onerror = () => ws.close();
+        }
+
+        function updateUI(data) {
+            // Connection status
+            const statusEl = document.getElementById('status');
+            if (data.connected) {
+                statusEl.textContent = 'Connected to Grill';
+                statusEl.className = 'status-bar connected';
+            } else {
+                statusEl.textContent = 'Grill Disconnected';
+                statusEl.className = 'status-bar disconnected';
+            }
+
+            // Kettle temperature
+            const kettleTemp = data.kettle_temp;
+            const kettleEl = document.getElementById('kettle-temp');
+            const kettleCard = document.getElementById('kettle-card');
+            kettleEl.innerHTML = `${Math.round(kettleTemp)}<span class="temp-unit">&deg;F</span>`;
+            kettleCard.className = 'temp-card ' + (kettleTemp > 300 ? 'hot' : kettleTemp > 150 ? 'warm' : 'cold');
+
+            // Probe 0
+            const probe0El = document.getElementById('probe0-temp');
+            const probe0Card = document.getElementById('probe0-card');
+            if (data.probe_0_temp === null) {
+                probe0El.innerHTML = '<span class="temp-disconnected">No Probe</span>';
+                probe0Card.className = 'temp-card disconnected';
+            } else {
+                probe0El.innerHTML = `${Math.round(data.probe_0_temp)}<span class="temp-unit">&deg;F</span>`;
+                probe0Card.className = 'temp-card ' + (data.probe_0_temp > 165 ? 'hot' : data.probe_0_temp > 100 ? 'warm' : 'cold');
+            }
+
+            // Probe 1
+            const probe1El = document.getElementById('probe1-temp');
+            const probe1Card = document.getElementById('probe1-card');
+            if (data.probe_1_temp === null) {
+                probe1El.innerHTML = '<span class="temp-disconnected">No Probe</span>';
+                probe1Card.className = 'temp-card disconnected';
+            } else {
+                probe1El.innerHTML = `${Math.round(data.probe_1_temp)}<span class="temp-unit">&deg;F</span>`;
+                probe1Card.className = 'temp-card ' + (data.probe_1_temp > 165 ? 'hot' : data.probe_1_temp > 100 ? 'warm' : 'cold');
+            }
+
+            // Setpoint
+            document.getElementById('setpoint').textContent = `${Math.round(data.setpoint)}\u00B0F`;
+
+            // Fan mode buttons
+            const modes = ['heat', 'cool', 'off'];
+            modes.forEach(mode => {
+                const btn = document.getElementById(`btn-${mode}`);
+                btn.className = 'fan-btn' + (data.fan_mode === mode ? ` active-${mode}` : '');
+            });
+
+            // Fan speeds
+            document.getElementById('stoke-speed').textContent = Math.round(data.stoke_fan_speed);
+            document.getElementById('cool-speed').textContent = Math.round(data.cool_fan_speed);
+        }
+
+        function setFan(mode) {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({ action: 'set_fan', mode: mode }));
+            }
+        }
+
+        connectWebSocket();
+    </script>
+</body>
+</html>

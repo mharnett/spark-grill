@@ -1,0 +1,131 @@
+GATT Dump — 50303045-6E8D-ACDA-439A-71F0B8A612AC
+Timestamp: 2026-04-04T13:47:06.309395
+MTU: 23
+
+SERVICE: d9960001-fcb8-4457-850f-3114bd9d89e9  [Unknown]
+  CHAR: d9960002-fcb8-4457-850f-3114bd9d89e9  [Unknown]  props=(notify, read)
+    VALUE: cbdb7643 (4 bytes)
+    DECODE: uint32_le=1131862987
+    DECODE: int32_le=1131862987
+    DECODE: float32=246.8586
+    DESC: 00002902-0000-1000-8000-00805f9b34fb  [Client Characteristic Configuration]
+      VALUE: 0000 (0000)
+    DESC: 00002901-0000-1000-8000-00805f9b34fb  [Characteristic User Description]
+      VALUE: 4b6574746c652054656d7065726174757265 ("Kettle Temperature")
+    DESC: 00002904-0000-1000-8000-00805f9b34fb  [Characteristic Presentation Format]
+      VALUE: 1400ac27000000 (1400ac27000000)
+  CHAR: d9960003-fcb8-4457-850f-3114bd9d89e9  [Unknown]  props=(notify, read)
+    VALUE: 72819fc1 (4 bytes)
+    DECODE: uint32_le=3248456050
+    DECODE: int32_le=-1046511246
+    DECODE: float32=-19.9382
+    DESC: 00002902-0000-1000-8000-00805f9b34fb  [Client Characteristic Configuration]
+      VALUE: 0000 (0000)
+    DESC: 00002901-0000-1000-8000-00805f9b34fb  [Characteristic User Description]
+      VALUE: 557365722050726f626520302054656d7065726174757265 ("User Probe 0 Temperature")
+    DESC: 00002904-0000-1000-8000-00805f9b34fb  [Characteristic Presentation Format]
+      VALUE: 1400ac27000000 (1400ac27000000)
+  CHAR: d9960004-fcb8-4457-850f-3114bd9d89e9  [Unknown]  props=(notify, read)
+    VALUE: 8044a0c1 (4 bytes)
+    DECODE: uint32_le=3248505984
+    DECODE: int32_le=-1046461312
+    DECODE: float32=-20.0334
+    DESC: 00002902-0000-1000-8000-00805f9b34fb  [Client Characteristic Configuration]
+      VALUE: 0000 (0000)
+    DESC: 00002901-0000-1000-8000-00805f9b34fb  [Characteristic User Description]
+      VALUE: 557365722050726f626520312054656d7065726174757265 ("User Probe 1 Temperature")
+    DESC: 00002904-0000-1000-8000-00805f9b34fb  [Characteristic Presentation Format]
+      VALUE: 1400ac27000000 (1400ac27000000)
+  CHAR: d9960100-fcb8-4457-850f-3114bd9d89e9  [Unknown]  props=(write, notify, read)
+    VALUE: 5f3a7c44 (4 bytes)
+    DECODE: utf8="_:|D"
+    DECODE: uint32_le=1148992095
+    DECODE: int32_le=1148992095
+    DECODE: float32=1008.9120
+    DESC: 00002902-0000-1000-8000-00805f9b34fb  [Client Characteristic Configuration]
+      VALUE: 0000 (0000)
+    DESC: 00002901-0000-1000-8000-00805f9b34fb  [Characteristic User Description]
+      VALUE: 53746f6b652046616e205370656564 ("Stoke Fan Speed")
+    DESC: 00002904-0000-1000-8000-00805f9b34fb  [Characteristic Presentation Format]
+      VALUE: 1400a827000000 (1400a827000000)
+  CHAR: d9960101-fcb8-4457-850f-3114bd9d89e9  [Unknown]  props=(write, notify, read)
+    VALUE: f2127544 (4 bytes)
+    DECODE: uint32_le=1148523250
+    DECODE: int32_le=1148523250
+    DECODE: float32=980.2960
+    DESC: 00002902-0000-1000-8000-00805f9b34fb  [Client Characteristic Configuration]
+      VALUE: 0000 (0000)
+    DESC: 00002901-0000-1000-8000-00805f9b34fb  [Characteristic User Description]
+      VALUE: 436f6f6c2046616e205370656564 ("Cool Fan Speed")
+    DESC: 00002904-0000-1000-8000-00805f9b34fb  [Characteristic Presentation Format]
+      VALUE: 1400a827000000 (1400a827000000)
+  CHAR: d9960005-fcb8-4457-850f-3114bd9d89e9  [Unknown]  props=(notify, read)
+    VALUE: 0000fa43 (4 bytes)
+    DECODE: uint32_le=1140457472
+    DECODE: int32_le=1140457472
+    DECODE: float32=500.0000
+    DESC: 00002902-0000-1000-8000-00805f9b34fb  [Client Characteristic Configuration]
+      VALUE: 0000 (0000)
+    DESC: 00002901-0000-1000-8000-00805f9b34fb  [Characteristic User Description]
+      VALUE: 536574706f696e74 ("Setpoint")
+    DESC: 00002904-0000-1000-8000-00805f9b34fb  [Characteristic Presentation Format]
+      VALUE: 1400ac27000000 (1400ac27000000)
+  CHAR: d9960006-fcb8-4457-850f-3114bd9d89e9  [Unknown]  props=(notify, read)
+    VALUE: 00 (1 bytes)
+    DECODE: uint8=0
+    DESC: 00002902-0000-1000-8000-00805f9b34fb  [Client Characteristic Configuration]
+      VALUE: 0000 (0000)
+    DESC: 00002901-0000-1000-8000-00805f9b34fb  [Characteristic User Description]
+      VALUE: 49676e6974696f6e20537769746368 ("Ignition Switch")
+  CHAR: d9961001-fcb8-4457-850f-3114bd9d89e9  [Unknown]  props=(notify)
+    DESC: 00002902-0000-1000-8000-00805f9b34fb  [Client Characteristic Configuration]
+      VALUE: 0000 (0000)
+    DESC: 00002901-0000-1000-8000-00805f9b34fb  [Characteristic User Description]
+      VALUE: 537061726b2041636365737320545820506f7274 ("Spark Access TX Port")
+  CHAR: d9961000-fcb8-4457-850f-3114bd9d89e9  [Unknown]  props=(write-without-response, write)
+    DESC: 00002901-0000-1000-8000-00805f9b34fb  [Characteristic User Description]
+      VALUE: 537061726b2041636365737320525820506f7274 ("Spark Access RX Port")
+
+SERVICE: 0000180a-0000-1000-8000-00805f9b34fb  [Device Information]
+  CHAR: 00002a29-0000-1000-8000-00805f9b34fb  [Manufacturer Name String]  props=(read)
+    VALUE: 537061726b204772696c6c73 (12 bytes)
+    DECODE: utf8="Spark Grills"
+    DECODE: int16s_le=[28755, 29281, 8299, 29255, 27753, 29548]
+    DECODE: temps_div10=['2875.5', '2928.1', '829.9', '2925.5', '2775.3', '2954.8']
+  CHAR: 00002a25-0000-1000-8000-00805f9b34fb  [Serial Number String]  props=(read)
+    VALUE: e3d049f2d57be794 (8 bytes)
+    DECODE: int16s_le=[-12061, -3511, 31701, -27417]
+    DECODE: temps_div10=['-1206.1', '-351.1', '3170.1', '-2741.7']
+  CHAR: 00002a27-0000-1000-8000-00805f9b34fb  [Hardware Revision String]  props=(read)
+    VALUE: 33 (1 bytes)
+    DECODE: utf8="3"
+    DECODE: uint8=51
+  CHAR: 00002a26-0000-1000-8000-00805f9b34fb  [Firmware Revision String]  props=(read)
+    VALUE: 332e342e30 (5 bytes)
+    DECODE: utf8="3.4.0"
+
+SERVICE: 0000fe59-0000-1000-8000-00805f9b34fb  [Nordic Semiconductor ASA]
+  CHAR: 8ec90003-f315-4f60-9fb8-838830daea50  [Buttonless DFU]  props=(write, indicate)
+    DESC: 00002902-0000-1000-8000-00805f9b34fb  [Client Characteristic Configuration]
+      VALUE: 0000 (0000)
+
+============================================================
+NOTIFICATION DATA (10s sample)
+============================================================
+
+NOTIFICATION SUMMARY
+  d9960002-fcb8-4457-850f-3114bd9d89e9: 12 notifications, sizes={4}
+    first: 263e7843
+    last:  9fb17e43
+  d9960003-fcb8-4457-850f-3114bd9d89e9: 13 notifications, sizes={4}
+    first: 8e05a0c1
+    last:  4c71a0c1
+  d9960004-fcb8-4457-850f-3114bd9d89e9: 13 notifications, sizes={4}
+    first: 542ca0c1
+    last:  dcd4a0c1
+  d9960100-fcb8-4457-850f-3114bd9d89e9: 13 notifications, sizes={4}
+    first: cfc78244
+    last:  71677d44
+  d9960101-fcb8-4457-850f-3114bd9d89e9: 13 notifications, sizes={4}
+    first: 437a6a44
+    last:  8c2b6a44
