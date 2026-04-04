@@ -35,5 +35,34 @@ All values are **IEEE-754 32-bit float, little-endian**.
 
 - Notification rate: ~1Hz per characteristic
 - Probe sentinel value: approximately -20.0°F when not connected
-- Fan speeds observed: stoke ~1010-1050, cool ~936-982 when running
-- Fan control: write float32 LE to the fan speed characteristics (0.0 = off, TBD for on)
+- Fan speeds observed: stoke ~1010-1050, cool ~936-982 at moderate load; cool up to ~7400 at full blast
+- DFU mode: writing 0x01 to the DFU characteristic reboots into bootloader ("Spark S1" name, DFU-only service). Recovers automatically after ~60s timeout.
+
+## Findings from Live Testing
+
+### Fan Speed Characteristics (writable but PID-controlled)
+- Writes are accepted but the internal PID controller overrides them within seconds
+- The PID controller manages fan speeds to maintain the setpoint temperature
+- Fan values appear to be actual RPM readings, not user-settable targets
+- Continuously writing (every 0.5s) can briefly influence fan speed but the controller wins
+
+### Setpoint Characteristic (read-only via GATT)
+- NOT writable via GATT (Write Not Permitted error with response=True)
+- Write-without-response silently succeeds but has no effect
+- Setpoint is controlled by the physical dial (potentiometer) on the grill
+- The original Spark Grills app may have used the serial RX/TX port for setpoint changes
+
+### Serial Port (Spark Access RX/TX)
+- Exhaustive testing of command formats produced NO responses on TX and NO state changes:
+  - Single bytes (0x00-0xFF range), common headers (0xAA, 0x55, 0xA5)
+  - Text/AT commands, JSON, protobuf-style encoding
+  - Length-prefixed, checksum-based, STX/ETX framed
+  - Float32 LE/BE, uint16 LE/BE, with various command prefixes
+- The serial port may require an authentication handshake or use an undiscovered protocol
+- Reverse-engineering the original APK would reveal the command format
+
+### What Works
+- Temperature monitoring (kettle + 2 probes): fully functional, real-time via notifications
+- Fan speed monitoring: fully functional
+- Setpoint monitoring: fully functional
+- Physical dial: partially working (limited range due to hardware wear)
